@@ -1,0 +1,2 @@
+
+.reveal{opacity:0;transform:translateY(18px);transition:.7s ease}.reveal.show{opacity:1;transform:none}.profile{animation:glow 4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 50px #a34cff,0 0 90px #277eff55}}
