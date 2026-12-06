@@ -22,7 +22,7 @@ if (contactForm) {
             formMessage.textContent = "Sending message...";
 
             const response = await fetch(
-                "http://127.0.0.1:5000/api/contact",
+                "https://ramagouni-thanuja-fullstack-portfolio-1.onrender.com/api/contact",
                 {
                     method: "POST",
                     headers: {
