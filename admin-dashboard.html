@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Thanuja Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff0f6;
+            padding: 30px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #d63384;
+        }
+
+        button {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b8256d;
+        }
+
+        .message-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 15px #00000010;
+            overflow-wrap: anywhere;
+        }
+
+        .message-card h3 {
+            color: #d63384;
+            margin-bottom: 12px;
+        }
+
+        .message-card p {
+            margin: 8px 0;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        #status {
+            margin: 20px 0;
+            color: #555;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Admin Dashboard</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <h2>Contact Messages</h2>
+
+    <p id="status">Loading messages...</p>
+    <div id="messages"></div>
+
+    <script>
+        const API_URL = "https://ramagouni-thanuja-fullstack-portfolio-1.onrender.com/api";
+
+        async function loadMessages() {
+            const status = document.getElementById("status");
+            const container = document.getElementById("messages");
+
+            try {
+                const response = await fetch(`${API_URL}/admin/messages`, {
+                    method: "GET",
+                    credentials: "include"
+                });
+
+                if (response.status === 401) {
+                    window.location.href = "admin.html";
+                    return;
+                }
+
+                const result = await response.json();
+
+                if (!result.success) {
+                    status.textContent = "Unable to load messages.";
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                if (result.messages.length === 0) {
+                    status.textContent = "No contact messages yet.";
+                    return;
+                }
+
+                status.textContent = `${result.messages.length} message(s) received.`;
+
+                result.messages.forEach(msg => {
+                    const card = document.createElement("div");
+                    card.className = "message-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent = msg.subject;
+
+                    const details = [
+                        `Name: ${msg.name}`,
+                        `Email: ${msg.email}`,
+                        `Date: ${msg.created_at}`,
+                        `Message: ${msg.message}`
+                    ];
+
+                    card.appendChild(title);
+
+                    details.forEach(detail => {
+                        const paragraph = document.createElement("p");
+                        paragraph.textContent = detail;
+                        card.appendChild(paragraph);
+                    });
+
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                status.textContent = "Unable to connect to server.";
+            }
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            try {
+                await fetch(`${API_URL}/admin/logout`, {
+                    method: "POST",
+                    credentials: "include"
+                });
+            } finally {
+                window.location.href = "admin.html";
+            }
+        });
+
+        loadMessages();
+    </script>
+
+</body>
+</html>

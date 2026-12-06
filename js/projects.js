@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!l) return;
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/api/projects");
+        const response = await fetch("https://ramagouni-thanuja-fullstack-portfolio-1.onrender.com/api/projects");
 
         if (!response.ok) {
             throw new Error("Projects loading failed");
