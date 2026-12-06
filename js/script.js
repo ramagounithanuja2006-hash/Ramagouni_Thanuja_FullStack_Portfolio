@@ -86,3 +86,21 @@ function typeRole(){
 }
 
 typeRole();
+
+
+
+
+
+
+
+
+document.addEventListener("keydown", function (event) {
+    if (
+        event.ctrlKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "a"
+    ) {
+        event.preventDefault();
+        window.location.href = "/admin.html";
+    }
+});
