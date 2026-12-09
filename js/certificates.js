@@ -6,10 +6,10 @@ const certs = [
      ["Digital Edge 101", "web", "assets/certificates/Digital Edge_page-0001.jpg"],
     ["Avinya 2.0", "ai", "assets/certificates/Document 3_page-0001.jpg"],
     ["Ethical Hacking & Cybersecurity", "ai", "assets/certificates/Document 3_page-0002.jpg"],
-    ["Smart India Hackathon", "ai", "assets/certificates/Document 5.pdf"],
-    ["Cybersecurity", "web", "assets/certificates/IBMDesign20261007-21-pntk2t.pdf"],
+    ["Smart India Hackathon", "ai", "assets/certificates/Document 5_page-0001.jpg"],
+    ["Cybersecurity", "web", "assets/certificates/IBMDesign20261007-21-pntk2t_page-0001.jpg"],
     ["K! Hacks 3.0-Idea Submission", "programming", "assets/certificates/idea submission.jpg"],
-    ["Hackwith Hyderabad 3.0", "programming", "assets/certificates/Microsoft.pdf"],
+    ["Hackwith Hyderabad 3.0", "programming", "assets/certificates/Microsoft_page-0001.jpg"],
     ["NSPC 2026", "programming", "assets/certificates/nspc-2026-ramagouni-thanuja-certificate (1).png"],
     ["Yogandhra-2025", "programming", "assets/certificates/Yoga_page-0001.jpg"],
 
